@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="FitTrack Pro - A premium fitness and health analytics dashboard. Track your weight, calculate BMI, manage nutrition, log workouts, and view interactive health analytics in a professional SaaS environment.">
+  <title>FitTrack Pro – Fitness & Health Analytics Dashboard</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <!-- Ambient background glow elements -->
+  <div class="glow-bg-container">
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+    <div class="glow-orb orb-3"></div>
+  </div>
+
+  <!-- Toast Notification System -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- ================= LANDING PAGE VIEW ================= -->
+  <section id="landing-page" class="view-section">
+    <!-- Navbar -->
+    <nav class="landing-nav glass-navbar">
+      <div class="nav-container">
+        <div class="logo">
+          <i data-lucide="activity" class="logo-icon text-cyan"></i>
+          <span>FitTrack <span class="gradient-text">Pro</span></span>
+        </div>
+        <div class="nav-links">
+          <a href="#features-section">Features</a>
+          <a href="#about-section">About</a>
+          <a href="#how-it-works-section">How It Works</a>
+          <a href="#testimonials-section">Testimonials</a>
+        </div>
+        <div class="nav-actions">
+          <button class="btn btn-outline" id="landing-login-btn">Login</button>
+          <button class="btn btn-primary" id="landing-get-started-btn">Get Started</button>
+        </div>
+        <button class="mobile-menu-toggle" id="landing-mobile-toggle">
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+      <!-- Mobile Nav Links -->
+      <div class="mobile-nav-menu" id="landing-mobile-menu">
+        <a href="#features-section">Features</a>
+        <a href="#about-section">About</a>
+        <a href="#how-it-works-section">How It Works</a>
+        <a href="#testimonials-section">Testimonials</a>
+        <div class="mobile-nav-actions">
+          <button class="btn btn-outline w-full" id="landing-login-btn-mobile">Login</button>
+          <button class="btn btn-primary w-full" id="landing-get-started-btn-mobile">Get Started</button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-section container">
+      <div class="hero-grid">
+        <div class="hero-content fade-in">
+          <div class="tag-badge">
+            <span class="pulse-dot"></span>
+            Version 2.0 Dashboard
+          </div>
+          <h1>Transform Your Fitness Journey with <span class="gradient-text">Smart Analytics</span></h1>
+          <p class="hero-desc">
+            Monitor weight dynamics, optimize nutrition, track active workouts, and visualize performance indices with a state-of-the-art SaaS healthcare platform.
+          </p>
+          <div class="hero-ctas">
+            <button class="btn btn-primary btn-lg" id="hero-get-started">
+              Get Started <i data-lucide="arrow-right"></i>
+            </button>
+            <button class="btn btn-secondary btn-lg" id="hero-explore">
+              Explore Features
+            </button>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat-item">
+              <h3>100k+</h3>
+              <p>Active Users</p>
+            </div>
+            <div class="divider"></div>
+            <div class="hero-stat-item">
+              <h3>99.4%</h3>
+              <p>Satisfaction</p>
+            </div>
+            <div class="divider"></div>
+            <div class="hero-stat-item">
+              <h3>24/7</h3>
+              <p>Live Metrics</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-illustration-container fade-in">
+          <!-- Premium interactive CSS/SVG graphic of a dashboard mock -->
+          <div class="dashboard-mockup glass-card">
+            <div class="mockup-header">
+              <span class="mock-dot red"></span>
+              <span class="mock-dot yellow"></span>
+              <span class="mock-dot green"></span>
+              <span class="mock-title">FitTrack Pro Analytics</span>
+            </div>
+            <div class="mockup-content">
+              <div class="mockup-grid">
+                <div class="mock-widget col-span-2">
+                  <div class="mock-widget-header">
+                    <span>Active Calories</span>
+                    <i data-lucide="flame" class="text-rose text-sm"></i>
+                  </div>
+                  <div class="mock-widget-val">684 kcal</div>
+                  <div class="mock-sparkline">
+                    <svg viewBox="0 0 100 30" class="sparkline-svg">
+                      <path d="M 0,25 Q 15,10 30,22 T 60,8 T 90,15 T 100,5" fill="none" stroke="url(#cyan-gradient)" stroke-width="2" />
+                      <defs>
+                        <linearGradient id="cyan-gradient" x1="0" y1="0" x2="1" y2="0">
+                          <stop offset="0%" stop-color="#06B6D4" />
+                          <stop offset="100%" stop-color="#4F46E5" />
+                        </linearGradient>
+                      </defs>
+                    </svg>
+                  </div>
+                </div>
+                <div class="mock-widget">
+                  <div class="mock-widget-header">
+                    <span>Active Heart Rate</span>
+                    <i data-lucide="heart" class="text-rose pulse-glow"></i>
+                  </div>
+                  <div class="mock-widget-val font-poppins">134 <span class="unit">bpm</span></div>
+                </div>
+                <div class="mock-widget col-span-3">
+                  <div class="mock-widget-header">
+                    <span>Weekly Progression</span>
+                    <i data-lucide="trending-up" class="text-emerald"></i>
+                  </div>
+                  <div class="mock-chart-placeholder">
+                    <div class="mock-bar" style="height: 40%"></div>
+                    <div class="mock-bar" style="height: 65%"></div>
+                    <div class="mock-bar" style="height: 50%"></div>
+                    <div class="mock-bar" style="height: 85%"></div>
+                    <div class="mock-bar" style="height: 70%"></div>
+                    <div class="mock-bar" style="height: 95%"></div>
+                    <div class="mock-bar" style="height: 80%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Features Section -->
+    <section id="features-section" class="features-section container">
+      <div class="section-title text-center">
+        <h2>Premium Dashboard <span class="gradient-text">Features</span></h2>
+        <p>A complete suite of analytical and medical computation tools crafted to empower your lifestyle.</p>
+      </div>
+      <div class="features-grid">
+        <div class="glass-card feature-card scale-hover">
+          <div class="feature-icon bg-indigo-light">
+            <i data-lucide="layout" class="text-indigo"></i>
+          </div>
+          <h3>Modern SaaS Dashboard</h3>
+          <p>Beautiful layouts representing key metrics: weight patterns, caloric intakes, and fitness goals dynamically adjusted at your fingertip.</p>
+        </div>
+        <div class="glass-card feature-card scale-hover">
+          <div class="feature-icon bg-cyan-light">
+            <i data-lucide="calculator" class="text-cyan"></i>
+          </div>
+          <h3>Smart BMI Calculator</h3>
+          <p>Instantly compute your Body Mass Index with an animated gauge and receive medical suggestions adjusted to height-weight limits.</p>
+        </div>
+        <div class="glass-card feature-card scale-hover">
+          <div class="feature-icon bg-emerald-light">
+            <i data-lucide="apple" class="text-emerald"></i>
+          </div>
+          <h3>Nutrition Optimization</h3>
+          <p>Obtain exact breakdowns of targeted daily calories, protein ratios, carbs, fats, and water intake customized for weight shifting.</p>
+        </div>
+        <div class="glass-card feature-card scale-hover">
+          <div class="feature-icon bg-rose-light">
+            <i data-lucide="line-chart" class="text-rose"></i>
+          </div>
+          <h3>Advanced Analytics</h3>
+          <p>Interactive Line, Bar, Area, and Radar charts mapped using Chart.js displaying progress records of weight, calories, and duration.</p>
+        </div>
+        <div class="glass-card feature-card scale-hover">
+          <div class="feature-icon bg-amber-light">
+            <i data-lucide="award" class="text-amber"></i>
+          </div>
+          <h3>Gamified Progression</h3>
+          <p>A workout streak engine and achievement rewards (Beginner, Consistent Performer, Fitness Enthusiast) that motivate you daily.</p>
+        </div>
+        <div class="glass-card feature-card scale-hover">
+          <div class="feature-icon bg-purple-light">
+            <i data-lucide="file-text" class="text-purple"></i>
+          </div>
+          <h3>Monthly PDF Exporter</h3>
+          <p>Create professional summaries showcasing weight margins, performance updates, and average calorie expenditures instantly printable.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about-section" class="about-section bg-gradient-panel">
+      <div class="container about-grid">
+        <div class="about-visual">
+          <div class="glass-card about-card">
+            <div class="circle-progress-container">
+              <svg viewBox="0 0 100 100" class="circle-svg">
+                <circle cx="50" cy="50" r="40" class="circle-bg" />
+                <circle cx="50" cy="50" r="40" class="circle-progress" style="stroke-dashoffset: 80;" />
+              </svg>
+              <div class="circle-text">
+                <span class="pct">75%</span>
+                <span class="lbl">Monthly Target</span>
+              </div>
+            </div>
+            <div class="about-card-info text-center">
+              <h4>Activity Completed</h4>
+              <p class="text-cyan">15 hours logged this week</p>
+            </div>
+          </div>
+        </div>
+        <div class="about-content">
+          <h2>About The Project</h2>
+          <p>FitTrack Pro combines advanced health science equations with high-fidelity analytical diagrams to deliver a premium health tracking tool. Created as an industry-standard dashboard, the portal eliminates the clunkiness of old fitness applications and delivers a unified space for tracking calorie intakes, logging active times, and monitoring weight fluctuations.</p>
+          <div class="bullet-list">
+            <div class="bullet-item">
+              <i data-lucide="check-circle" class="text-emerald"></i>
+              <span>Harris-Benedict equation algorithms matching real-time activity levels.</span>
+            </div>
+            <div class="bullet-item">
+              <i data-lucide="check-circle" class="text-emerald"></i>
+              <span>LocalStorage synchronization ensures zero external database breaches.</span>
+            </div>
+            <div class="bullet-item">
+              <i data-lucide="check-circle" class="text-emerald"></i>
+              <span>Print-optimised CSS rules for generating pixel-perfect analytics reports.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works-section" class="how-it-works-section container">
+      <div class="section-title text-center">
+        <h2>How It <span class="gradient-text">Works</span></h2>
+        <p>Follow three simple steps to start tracking and analyzing your progress.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card glass-card">
+          <div class="step-num">01</div>
+          <h3>Set Up Profile</h3>
+          <p>Input your biological factors (weight, height, age, gender) and select a specialized fitness goal.</p>
+        </div>
+        <div class="step-card glass-card">
+          <div class="step-num">02</div>
+          <h3>Log Daily Metrics</h3>
+          <p>Save records of workouts, calories burned, weights, and water counts in our secure tracker database.</p>
+        </div>
+        <div class="step-card glass-card">
+          <div class="step-num">03</div>
+          <h3>Analyze and Improve</h3>
+          <p>Track metrics using Chart.js visualizations, claim badges, and download detailed monthly reports.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials-section" class="testimonials-section bg-gradient-panel">
+      <div class="container">
+        <div class="section-title text-center">
+          <h2>What Our <span class="gradient-text">Users Say</span></h2>
+          <p>Loved by fitness enthusiasts, athletes, and daily trackers across the globe.</p>
+        </div>
+        <div class="testimonials-grid">
+          <div class="glass-card testimonial-card">
+            <div class="stars">
+              <i data-lucide="star" class="fill-current text-amber"></i>
+              <i data-lucide="star" class="fill-current text-amber"></i>
+              <i data-lucide="star" class="fill-current text-amber"></i>
+              <i data-lucide="star" class="fill-current text-amber"></i>
+              <i data-lucide="star" class="fill-current text-amber"></i>
+            </div>
+            <p>"FitTrack Pro has completely shifted how I log my workouts. The radar chart is incredible for spotting when my training drops in intensity, and the nutrition ratios are spot on."</p>
+            <div class="user-info">
+              <div class="user-avatar text-avatar bg-indigo">S</div>
+              <div>
+                <h4>Sarah Jenkins</h4>
+                <p>Marathon Runner</p>
+              </div>
+            </div>
+          </div>
+          <div class="glass-card testimonial-card">
+            <div class="stars">
+              <i data-lucide="star" class="fill-current text-amber"></i>
+              <i data-lucide="star" class="fill-current text-amber"></i>
+              <i data-lucide="star" class="fill-current text-amber"></i>
+              <i data-lucide="star" class="fill-current text-amber"></i>
+              <i data-lucide="star" class="fill-current text-amber"></i>
+            </div>
+            <p>"The UI is extremely fast and beautiful. The glassmorphism and animations make it feel like a futuristic premium platform. Calculating my calorie thresholds takes seconds."</p>
+            <div class="user-info">
+              <div class="user-avatar text-avatar bg-cyan">M</div>
+              <div>
+                <h4>Marcus Thorne</h4>
+                <p>Calisthenics Coach</p>
+              </div>
+            </div>
+          </div>
+          <div class="glass-card testimonial-card">
+            <div class="stars">
+              <i data-lucide="star" class="fill-current text-amber"></i>
+              <i data-lucide="star" class="fill-current text-amber"></i>
+              <i data-lucide="star" class="fill-current text-amber"></i>
+              <i data-lucide="star" class="fill-current text-amber"></i>
+              <i data-lucide="star" class="fill-current text-amber"></i>
+            </div>
+            <p>"I love the gamified badge system! Unlocking the Consistent Performer kept me going for the full 30 days. Having reports ready to export to PDF is a massive timesaver."</p>
+            <div class="user-info">
+              <div class="user-avatar text-avatar bg-emerald">E</div>
+              <div>
+                <h4>Elena Rostova</h4>
+                <p>Fitness Enthusiast</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="landing-footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <div class="logo">
+            <i data-lucide="activity" class="logo-icon text-cyan"></i>
+            <span>FitTrack <span class="gradient-text">Pro</span></span>
+          </div>
+          <p>Building the future of athletic logs and metric analytics. Sleek layouts. Smart mathematics. Perfect tracking.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Navigation</h4>
+          <a href="#features-section">Features</a>
+          <a href="#about-section">About</a>
+          <a href="#how-it-works-section">How It Works</a>
+        </div>
+        <div class="footer-newsletter">
+          <h4>Stay Updated</h4>
+          <p>Subscribe to receive optimization tips and app update newsletters.</p>
+          <div class="newsletter-form">
+            <input type="email" placeholder="Your Email Address" class="input-field">
+            <button class="btn btn-primary" id="footer-subscribe-btn">Subscribe</button>
+          </div>
+        </div>
+      </div>
+      <div class="container copyright-border">
+        <p>&copy; 2026 FitTrack Pro Inc. Built for Engineering Mini-Projects. All Rights Reserved.</p>
+      </div>
+    </footer>
+  </section>
+
+  <!-- ================= AUTHENTICATION VIEW ================= -->
+  <section id="auth-page" class="view-section hidden">
+    <nav class="auth-nav">
+      <div class="logo" id="auth-logo-home">
+        <i data-lucide="activity" class="logo-icon text-cyan"></i>
+        <span>FitTrack <span class="gradient-text">Pro</span></span>
+      </div>
+    </nav>
+    <div class="auth-container">
+      <!-- Login Card -->
+      <div id="login-card" class="glass-card auth-card fade-in">
+        <div class="auth-header">
+          <h2>Welcome Back</h2>
+          <p>Log in to access your fitness records and analytics.</p>
+        </div>
+        <form id="login-form">
+          <div class="form-group">
+            <label for="login-email">Email Address</label>
+            <div class="input-container">
+              <i data-lucide="mail" class="input-icon"></i>
+              <input type="email" id="login-email" required class="input-field" placeholder="name@example.com">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <div class="input-container">
+              <i data-lucide="lock" class="input-icon"></i>
+              <input type="password" id="login-password" required class="input-field" placeholder="••••••••">
+            </div>
+          </div>
+          <div class="auth-utilities">
+            <label class="checkbox-container">
+              <input type="checkbox" id="login-remember">
+              <span class="checkmark"></span>
+              Remember Me
+            </label>
+            <a href="#" id="auth-forgot-pass" class="text-cyan text-sm">Forgot Password?</a>
+          </div>
+          <button type="submit" class="btn btn-primary w-full btn-lg">Log In</button>
+        </form>
+        <p class="auth-footer-text">
+          Don't have an account? <a href="#" id="auth-to-register" class="text-cyan">Register Here</a>
+        </p>
+      </div>
+
+      <!-- Register Card -->
+      <div id="register-card" class="glass-card auth-card hidden fade-in">
+        <div class="auth-header">
+          <h2>Create Account</h2>
+          <p>Start your dashboard analytics journey today.</p>
+        </div>
+        <form id="register-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="register-name">Full Name</label>
+              <div class="input-container">
+                <i data-lucide="user" class="input-icon"></i>
+                <input type="text" id="register-name" required class="input-field" placeholder="John Doe">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="register-age">Age (years)</label>
+              <div class="input-container">
+                <i data-lucide="calendar" class="input-icon"></i>
+                <input type="number" id="register-age" required min="12" max="100" class="input-field" placeholder="24">
+              </div>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="register-gender">Gender</label>
+              <div class="input-container">
+                <i data-lucide="users" class="input-icon"></i>
+                <select id="register-gender" required class="input-field select-field">
+                  <option value="" disabled selected>Select Gender</option>
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="register-goal">Primary Goal</label>
+              <div class="input-container">
+                <i data-lucide="target" class="input-icon"></i>
+                <select id="register-goal" required class="input-field select-field">
+                  <option value="Weight Loss">Weight Loss</option>
+                  <option value="Weight Gain">Weight Gain</option>
+                  <option value="Muscle Building">Muscle Building</option>
+                  <option value="Maintain Weight">Maintain Weight</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="register-height">Height (cm)</label>
+              <div class="input-container">
+                <i data-lucide="ruler" class="input-icon"></i>
+                <input type="number" id="register-height" required min="100" max="250" class="input-field" placeholder="175">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="register-weight">Weight (kg)</label>
+              <div class="input-container">
+                <i data-lucide="weight" class="input-icon"></i>
+                <input type="number" id="register-weight" required min="30" max="300" class="input-field" placeholder="70">
+              </div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="register-email">Email Address</label>
+            <div class="input-container">
+              <i data-lucide="mail" class="input-icon"></i>
+              <input type="email" id="register-email" required class="input-field" placeholder="name@example.com">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="register-password">Password</label>
+            <div class="input-container">
+              <i data-lucide="lock" class="input-icon"></i>
+              <input type="password" id="register-password" required minlength="6" class="input-field" placeholder="••••••••">
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary w-full btn-lg">Register & Onboard</button>
+        </form>
+        <p class="auth-footer-text">
+          Already have an account? <a href="#" id="auth-to-login" class="text-cyan">Login Here</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MAIN DASHBOARD SHELL ================= -->
+  <section id="dashboard-layout" class="view-section hidden">
+    <!-- Sidebar Navigation -->
+    <aside class="dashboard-sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <i data-lucide="activity" class="logo-icon text-cyan"></i>
+          <span>FitTrack <span class="gradient-text">Pro</span></span>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-target="home">
+          <i data-lucide="home"></i> <span>Home</span>
+        </button>
+        <button class="nav-item" data-target="bmi">
+          <i data-lucide="activity"></i> <span>BMI Calculator</span>
+        </button>
+        <button class="nav-item" data-target="nutrition">
+          <i data-lucide="apple"></i> <span>Nutrition Recommendation</span>
+        </button>
+        <button class="nav-item" data-target="tracker">
+          <i data-lucide="plus-circle"></i> <span>Daily Tracker</span>
+        </button>
+        <button class="nav-item" data-target="analytics">
+          <i data-lucide="line-chart"></i> <span>Analytics</span>
+        </button>
+        <button class="nav-item" data-target="reports">
+          <i data-lucide="file-text"></i> <span>Reports</span>
+        </button>
+        <button class="nav-item" data-target="settings">
+          <i data-lucide="settings"></i> <span>Settings</span>
+        </button>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="btn-logout" id="sidebar-logout-btn">
+          <i data-lucide="log-out"></i> <span>Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="dashboard-main">
+      <!-- Top Navbar -->
+      <header class="dashboard-header glass-navbar">
+        <div class="header-left">
+          <!-- Mobile Sidebar Toggle -->
+          <button class="mobile-sidebar-toggle" id="dashboard-mobile-toggle">
+            <i data-lucide="menu"></i>
+          </button>
+          <h2 id="current-view-title">Dashboard Overview</h2>
+        </div>
+        <div class="header-right">
+          <!-- Active Goal Badge -->
+          <div id="header-goal-badge" class="goal-indicator-badge">
+            <i data-lucide="target" class="text-cyan"></i>
+            <span id="header-goal-text">Muscle Building</span>
+          </div>
+
+          <!-- Streak Counter -->
+          <div class="header-streak-badge">
+            <i data-lucide="flame" class="text-rose text-orange pulse-glow"></i>
+            <span>Streak: <strong id="header-streak-count">12</strong> Days</span>
+          </div>
+
+          <!-- User Quick Menu -->
+          <div class="profile-dropdown-container">
+            <button class="profile-trigger-btn" id="profile-dropdown-trigger">
+              <div class="avatar bg-indigo text-white" id="header-avatar-initial">J</div>
+              <span class="user-name-txt" id="header-user-name">John Doe</span>
+              <i data-lucide="chevron-down" class="text-sm"></i>
+            </button>
+            <div class="profile-dropdown-menu" id="profile-dropdown">
+              <button class="dropdown-item" id="dropdown-profile-btn">
+                <i data-lucide="user"></i> My Profile
+              </button>
+              <button class="dropdown-item" id="dropdown-settings-btn">
+                <i data-lucide="settings"></i> Settings
+              </button>
+              <div class="dropdown-divider"></div>
+              <button class="dropdown-item logout" id="dropdown-logout-btn">
+                <i data-lucide="log-out"></i> Logout
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Dashboard View Routing Containers -->
+      <div class="dashboard-content-area">
+
+        <!-- ================= SUB-VIEW: HOME ================= -->
+        <div id="subview-home" class="dashboard-subview active">
+          <!-- Goals Selection Bar -->
+          <div class="section-container goal-selector-wrapper">
+            <h3>Choose Active Fitness Goal</h3>
+            <p class="section-desc">Changing your goal updates daily nutrition recommendations and system parameters.</p>
+            <div class="goal-selector-grid">
+              <div class="glass-card goal-card scale-hover" data-goal="Weight Loss" id="goal-weight-loss">
+                <div class="goal-icon-circle bg-rose-light">
+                  <i data-lucide="arrow-down-circle" class="text-rose"></i>
+                </div>
+                <h4>Weight Loss</h4>
+                <p>Create a caloric deficit to target stubborn fat stores safely.</p>
+              </div>
+              <div class="glass-card goal-card scale-hover" data-goal="Weight Gain" id="goal-weight-gain">
+                <div class="goal-icon-circle bg-amber-light">
+                  <i data-lucide="arrow-up-circle" class="text-amber"></i>
+                </div>
+                <h4>Weight Gain</h4>
+                <p>Increase lean body mass by fueling healthy caloric surpluses.</p>
+              </div>
+              <div class="glass-card goal-card scale-hover" data-goal="Muscle Building" id="goal-muscle-building">
+                <div class="goal-icon-circle bg-indigo-light">
+                  <i data-lucide="dumbbell" class="text-indigo"></i>
+                </div>
+                <h4>Muscle Building</h4>
+                <p>Prioritize high-protein intakes to repair and build muscle tissue.</p>
+              </div>
+              <div class="glass-card goal-card scale-hover" data-goal="Maintain Weight" id="goal-maintain-weight">
+                <div class="goal-icon-circle bg-emerald-light">
+                  <i data-lucide="refresh-cw" class="text-emerald"></i>
+                </div>
+                <h4>Maintain Weight</h4>
+                <p>Balance calories consumed with daily expenditure parameters.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stats Cards Grid (6 Stats) -->
+          <div class="dashboard-stats-grid">
+            <!-- 1. Current Weight -->
+            <div class="glass-card stat-card scale-hover">
+              <div class="stat-header">
+                <span>Current Weight</span>
+                <div class="icon-bg"><i data-lucide="weight" class="text-cyan"></i></div>
+              </div>
+              <div class="stat-body">
+                <div class="stat-val font-poppins"><span id="stat-weight">74.5</span> <span class="unit">kg</span></div>
+                <div class="stat-trend text-emerald" id="stat-weight-trend">
+                  <i data-lucide="trending-down"></i> -1.2% <span class="trend-lbl">this week</span>
+                </div>
+              </div>
+              <div class="stat-mini-chart">
+                <canvas id="sparkline-weight" width="120" height="30"></canvas>
+              </div>
+            </div>
+
+            <!-- 2. BMI Score -->
+            <div class="glass-card stat-card scale-hover">
+              <div class="stat-header">
+                <span>BMI Score</span>
+                <div class="icon-bg"><i data-lucide="activity" class="text-indigo"></i></div>
+              </div>
+              <div class="stat-body">
+                <div class="stat-val font-poppins"><span id="stat-bmi">22.8</span></div>
+                <div class="stat-trend badge-category text-emerald bg-emerald-light" id="stat-bmi-category">
+                  Normal Range
+                </div>
+              </div>
+              <div class="stat-mini-chart">
+                <canvas id="sparkline-bmi" width="120" height="30"></canvas>
+              </div>
+            </div>
+
+            <!-- 3. Daily Calories Required -->
+            <div class="glass-card stat-card scale-hover">
+              <div class="stat-header">
+                <span>Calorie Target</span>
+                <div class="icon-bg"><i data-lucide="zap" class="text-rose"></i></div>
+              </div>
+              <div class="stat-body">
+                <div class="stat-val font-poppins"><span id="stat-calories">2,450</span> <span class="unit">kcal</span></div>
+                <div class="stat-trend text-indigo" id="stat-calories-goal-lbl">
+                  For Muscle Building
+                </div>
+              </div>
+              <div class="stat-mini-chart">
+                <canvas id="sparkline-calories" width="120" height="30"></canvas>
+              </div>
+            </div>
+
+            <!-- 4. Protein Requirement -->
+            <div class="glass-card stat-card scale-hover">
+              <div class="stat-header">
+                <span>Protein Goal</span>
+                <div class="icon-bg"><i data-lucide="beef" class="text-amber"></i></div>
+              </div>
+              <div class="stat-body">
+                <div class="stat-val font-poppins"><span id="stat-protein">154</span> <span class="unit">g</span></div>
+                <div class="stat-trend text-amber">
+                  Daily Requirement
+                </div>
+              </div>
+              <div class="stat-mini-chart">
+                <canvas id="sparkline-protein" width="120" height="30"></canvas>
+              </div>
+            </div>
+
+            <!-- 5. Workout Duration -->
+            <div class="glass-card stat-card scale-hover">
+              <div class="stat-header">
+                <span>Active Workouts</span>
+                <div class="icon-bg"><i data-lucide="clock" class="text-emerald"></i></div>
+              </div>
+              <div class="stat-body">
+                <div class="stat-val font-poppins"><span id="stat-workout-time">45</span> <span class="unit">min</span></div>
+                <div class="stat-trend text-emerald" id="stat-workout-trend">
+                  <i data-lucide="trending-up"></i> +15m <span class="trend-lbl">vs yesterday</span>
+                </div>
+              </div>
+              <div class="stat-mini-chart">
+                <canvas id="sparkline-duration" width="120" height="30"></canvas>
+              </div>
+            </div>
+
+            <!-- 6. Calories Burned -->
+            <div class="glass-card stat-card scale-hover">
+              <div class="stat-header">
+                <span>Calories Burned</span>
+                <div class="icon-bg"><i data-lucide="flame" class="text-orange"></i></div>
+              </div>
+              <div class="stat-body">
+                <div class="stat-val font-poppins"><span id="stat-burned">320</span> <span class="unit">kcal</span></div>
+                <div class="stat-trend text-emerald">
+                  <i data-lucide="trending-up"></i> +8% <span class="trend-lbl">weekly average</span>
+                </div>
+              </div>
+              <div class="stat-mini-chart">
+                <canvas id="sparkline-burned" width="120" height="30"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Extra Modules Row -->
+          <div class="home-bottom-row">
+            <!-- Water Intake Tracker Widget -->
+            <div class="glass-card bottom-widget water-tracker-card">
+              <div class="widget-header">
+                <h3>Water Tracker</h3>
+                <i data-lucide="droplet" class="text-cyan"></i>
+              </div>
+              <div class="water-widget-content">
+                <div class="water-progress-visual">
+                  <svg viewBox="0 0 100 100" class="water-svg">
+                    <circle cx="50" cy="50" r="45" class="water-circle-bg" />
+                    <!-- stroke-dasharray is 283 (2 * pi * 45) -->
+                    <circle cx="50" cy="50" r="45" class="water-circle-progress" id="water-progress-ring" style="stroke-dashoffset: 283; stroke-dasharray: 283;" />
+                  </svg>
+                  <div class="water-text">
+                    <span class="water-val" id="water-current-val">0</span>
+                    <span class="water-limit">/ <span id="water-goal-val">2.5</span>L</span>
+                  </div>
+                </div>
+                <div class="water-controls">
+                  <p>Keep hydrated throughout the day</p>
+                  <div class="water-btn-group">
+                    <button class="btn btn-outline btn-sm" id="btn-add-water-250">+ 250ml</button>
+                    <button class="btn btn-outline btn-sm" id="btn-add-water-500">+ 500ml</button>
+                    <button class="btn btn-danger btn-sm" id="btn-reset-water"><i data-lucide="refresh-cw" class="text-sm"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Gamification Streak & Badges Widget -->
+            <div class="glass-card bottom-widget gamification-card">
+              <div class="widget-header">
+                <h3>System Achievements</h3>
+                <i data-lucide="award" class="text-amber"></i>
+              </div>
+              <div class="badge-widget-content">
+                <!-- Streak Visual -->
+                <div class="streak-mini-status glass-card">
+                  <i data-lucide="flame" class="text-orange streak-fire-icon animate-pulse"></i>
+                  <div class="streak-details">
+                    <h4 class="font-poppins"><span id="streak-days-span">12</span> Days Continuous Streak</h4>
+                    <p class="text-sm">You are doing fantastic! Keep logging data daily to claim badges.</p>
+                  </div>
+                </div>
+                <!-- Badges Grid -->
+                <div class="badges-grid">
+                  <div class="badge-item locked" id="badge-beginner" title="Log at least 1 record in tracker">
+                    <div class="badge-icon-box">
+                      <i data-lucide="shield-check"></i>
+                    </div>
+                    <span>Beginner</span>
+                  </div>
+                  <div class="badge-item locked" id="badge-consistent" title="Log workout metrics 3 days in a row">
+                    <div class="badge-icon-box">
+                      <i data-lucide="zap"></i>
+                    </div>
+                    <span>Consistent</span>
+                  </div>
+                  <div class="badge-item locked" id="badge-enthusiast" title="Log workout metrics 7 days in a row">
+                    <div class="badge-icon-box">
+                      <i data-lucide="sparkles"></i>
+                    </div>
+                    <span>Enthusiast</span>
+                  </div>
+                  <div class="badge-item locked" id="badge-champion" title="Log workout metrics 30 days total">
+                    <div class="badge-icon-box">
+                      <i data-lucide="crown"></i>
+                    </div>
+                    <span>30-Day Champ</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= SUB-VIEW: BMI CALCULATOR ================= -->
+        <div id="subview-bmi" class="dashboard-subview">
+          <div class="subview-two-column">
+            <!-- Form Card -->
+            <div class="glass-card calculator-card">
+              <h3>Evaluate Body Mass Index</h3>
+              <p class="section-desc">Calculate your current BMI score and review corresponding WHO classification categories.</p>
+              <form id="bmi-form" class="mt-md">
+                <div class="form-group">
+                  <label for="bmi-height">Height (cm)</label>
+                  <div class="input-container">
+                    <i data-lucide="ruler" class="input-icon"></i>
+                    <input type="number" id="bmi-height" required min="100" max="250" class="input-field" placeholder="175">
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="bmi-weight">Weight (kg)</label>
+                  <div class="input-container">
+                    <i data-lucide="weight" class="input-icon"></i>
+                    <input type="number" id="bmi-weight" required min="30" max="300" class="input-field" placeholder="72">
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-lg w-full mt-sm">Calculate BMI</button>
+              </form>
+            </div>
+
+            <!-- Gauge Result Card -->
+            <div class="glass-card gauge-result-card text-center">
+              <h3>Calculation Result</h3>
+              <div class="gauge-display-container">
+                <div class="bmi-gauge">
+                  <svg class="gauge-svg" viewBox="0 0 100 50">
+                    <path d="M 10,50 A 40,40 0 0,1 90,50" fill="none" stroke="#1e293b" stroke-width="8" stroke-linecap="round" />
+                    <path id="gauge-indicator" d="M 10,50 A 40,40 0 0,1 90,50" fill="none" stroke="url(#bmi-gradient)" stroke-width="8" stroke-linecap="round" style="stroke-dasharray: 126; stroke-dashoffset: 126;" />
+                    <defs>
+                      <linearGradient id="bmi-gradient" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0%" stop-color="#3b82f6" />
+                        <stop offset="35%" stop-color="#10b981" />
+                        <stop offset="70%" stop-color="#f59e0b" />
+                        <stop offset="100%" stop-color="#ef4444" />
+                      </linearGradient>
+                    </defs>
+                  </svg>
+                  <div class="gauge-center-text">
+                    <span id="gauge-bmi-val">--.-</span>
+                    <span class="lbl">BMI Score</span>
+                  </div>
+                </div>
+              </div>
+              <div class="bmi-category-banner" id="bmi-category-banner">
+                Enter your details to calculate
+              </div>
+              <div class="bmi-tips-box" id="bmi-tips-box">
+                <p class="text-sm">Body Mass Index is a simple index of weight-for-height that is commonly used to classify underweight, overweight and obesity in adults.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= SUB-VIEW: NUTRITION RECOMMENDATION ================= -->
+        <div id="subview-nutrition" class="dashboard-subview">
+          <div class="section-container">
+            <div class="section-header-split">
+              <div>
+                <h3>Target Daily Nutrition Recommendations</h3>
+                <p class="section-desc">Dynamic requirements generated using the Harris-Benedict formula modified by active fitness goal targets.</p>
+              </div>
+              <div class="nutrition-goal-pill badge-primary">
+                Active Goal: <strong id="nutrition-active-goal">Muscle Building</strong>
+              </div>
+            </div>
+
+            <!-- Calories and water row -->
+            <div class="nutrition-totals-grid">
+              <div class="glass-card total-card bg-indigo-gradient">
+                <div class="total-icon"><i data-lucide="zap"></i></div>
+                <div>
+                  <h4>Daily Caloric Budget</h4>
+                  <h2><span id="nutrition-calories-val">2450</span> <span class="unit">kcal</span></h2>
+                  <p>Target calculated daily intake</p>
+                </div>
+              </div>
+              <div class="glass-card total-card bg-cyan-gradient">
+                <div class="total-icon"><i data-lucide="droplet"></i></div>
+                <div>
+                  <h4>Daily Water Recommendation</h4>
+                  <h2><span id="nutrition-water-val">3.2</span> <span class="unit">Liters</span></h2>
+                  <p>Optimal systemic hydration level</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Macronutrient breakdown -->
+            <h4 class="mt-lg">Daily Macronutrient Requirements</h4>
+            <div class="macros-grid">
+              <!-- Protein -->
+              <div class="glass-card macro-card">
+                <div class="macro-header text-amber">
+                  <span>Protein</span>
+                  <i data-lucide="beef"></i>
+                </div>
+                <div class="macro-val"><span id="nutrition-protein-val">154</span> <span class="unit">g</span></div>
+                <div class="macro-desc">4 calories per gram. Primary building block for cellular repair and muscle hypertrophy.</div>
+                <div class="progress-bar-container">
+                  <div class="progress-bar bg-amber" id="bar-protein-pct" style="width: 25%;"></div>
+                </div>
+                <div class="macro-sub">Energy share: <span id="nutrition-protein-pct-text">25</span>%</div>
+              </div>
+              <!-- Carbs -->
+              <div class="glass-card macro-card">
+                <div class="macro-header text-cyan">
+                  <span>Carbohydrates</span>
+                  <i data-lucide="wheat"></i>
+                </div>
+                <div class="macro-val"><span id="nutrition-carbs-val">275</span> <span class="unit">g</span></div>
+                <div class="macro-desc">4 calories per gram. Main source of glucose that supplies muscle glycogen reserves during sets.</div>
+                <div class="progress-bar-container">
+                  <div class="progress-bar bg-cyan" id="bar-carbs-pct" style="width: 45%;"></div>
+                </div>
+                <div class="macro-sub">Energy share: <span id="nutrition-carbs-pct-text">45</span>%</div>
+              </div>
+              <!-- Fat -->
+              <div class="glass-card macro-card">
+                <div class="macro-header text-rose">
+                  <span>Fats</span>
+                  <i data-lucide="salad"></i>
+                </div>
+                <div class="macro-val"><span id="nutrition-fats-val">82</span> <span class="unit">g</span></div>
+                <div class="macro-desc">9 calories per gram. Required for hormone regulation, vitamin absorption, and baseline vitality.</div>
+                <div class="progress-bar-container">
+                  <div class="progress-bar bg-rose" id="bar-fats-pct" style="width: 30%;"></div>
+                </div>
+                <div class="macro-sub">Energy share: <span id="nutrition-fats-pct-text">30</span>%</div>
+              </div>
+            </div>
+
+            <!-- Personalized Recommendations -->
+            <div class="glass-card personalized-diet-card mt-lg">
+              <div class="widget-header">
+                <h3>Recommended Meal Guidance Overview</h3>
+                <i data-lucide="utensils" class="text-indigo"></i>
+              </div>
+              <div class="meal-plan-content" id="nutrition-meal-plan">
+                <!-- Injected via JavaScript based on Active Goal -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= SUB-VIEW: DAILY TRACKER ================= -->
+        <div id="subview-tracker" class="dashboard-subview">
+          <div class="subview-two-column vertical-reverse">
+            <!-- Table Card -->
+            <div class="glass-card tracker-table-card">
+              <h3>Progress History Logs</h3>
+              <p class="section-desc">Record tables are maintained inside secure local storage buffers.</p>
+              <div class="table-scroll-container">
+                <table class="progress-data-table" id="tracker-table">
+                  <thead>
+                    <tr>
+                      <th>Date</th>
+                      <th>Weight (kg)</th>
+                      <th>Workout (mins)</th>
+                      <th>Calories Burned</th>
+                      <th>Water Intake (ml)</th>
+                      <th class="text-center">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tracker-table-body">
+                    <!-- Loaded dynamically via JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Log Record Form Card -->
+            <div class="glass-card tracker-form-card">
+              <h3>Add Daily Record</h3>
+              <p class="section-desc">Submit logged information to dynamically build dashboard widgets.</p>
+              <form id="tracker-log-form" class="mt-md">
+                <div class="form-group">
+                  <label for="track-date">Log Date</label>
+                  <div class="input-container">
+                    <i data-lucide="calendar" class="input-icon"></i>
+                    <input type="date" id="track-date" required class="input-field">
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="track-weight">Current Weight (kg)</label>
+                  <div class="input-container">
+                    <i data-lucide="weight" class="input-icon"></i>
+                    <input type="number" id="track-weight" step="0.1" required min="30" max="300" class="input-field" placeholder="74.5">
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="track-workout">Workout (mins)</label>
+                    <div class="input-container">
+                      <i data-lucide="clock" class="input-icon"></i>
+                      <input type="number" id="track-workout" required min="0" max="300" class="input-field" placeholder="45">
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label for="track-burned">Burned (kcal)</label>
+                    <div class="input-container">
+                      <i data-lucide="flame" class="input-icon"></i>
+                      <input type="number" id="track-burned" required min="0" max="3000" class="input-field" placeholder="320">
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="track-water">Water Intake (ml)</label>
+                  <div class="input-container">
+                    <i data-lucide="droplet" class="input-icon"></i>
+                    <input type="number" id="track-water" required min="0" max="8000" step="50" class="input-field" placeholder="2000">
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-lg w-full mt-sm" id="btn-save-record">
+                  <i data-lucide="plus" class="text-sm"></i> Add Record
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= SUB-VIEW: ANALYTICS ================= -->
+        <div id="subview-analytics" class="dashboard-subview">
+          <!-- Charts Layout -->
+          <div class="analytics-charts-grid">
+            <!-- Weight Progress Line Chart -->
+            <div class="glass-card chart-card">
+              <div class="chart-header">
+                <div>
+                  <h3>Weight Progress Chart</h3>
+                  <p class="chart-desc">Monthly changes and trends in body weight</p>
+                </div>
+                <i data-lucide="trending-up" class="text-cyan"></i>
+              </div>
+              <div class="chart-canvas-container">
+                <canvas id="chart-weight-progress"></canvas>
+              </div>
+            </div>
+
+            <!-- Calories Burned Bar Chart -->
+            <div class="glass-card chart-card">
+              <div class="chart-header">
+                <div>
+                  <h3>Calories Burned Chart</h3>
+                  <p class="chart-desc">Daily energy expenditure from physical activity</p>
+                </div>
+                <i data-lucide="flame" class="text-rose"></i>
+              </div>
+              <div class="chart-canvas-container">
+                <canvas id="chart-calories-burned"></canvas>
+              </div>
+            </div>
+
+            <!-- Workout Duration Area Chart -->
+            <div class="glass-card chart-card">
+              <div class="chart-header">
+                <div>
+                  <h3>Workout Duration Chart</h3>
+                  <p class="chart-desc">Minutes logged per session</p>
+                </div>
+                <i data-lucide="clock" class="text-emerald"></i>
+              </div>
+              <div class="chart-canvas-container">
+                <canvas id="chart-workout-duration"></canvas>
+              </div>
+            </div>
+
+            <!-- BMI Trend Line Graph -->
+            <div class="glass-card chart-card">
+              <div class="chart-header">
+                <div>
+                  <h3>BMI Trend Chart</h3>
+                  <p class="chart-desc">Variance of body mass index calculations</p>
+                </div>
+                <i data-lucide="activity" class="text-indigo"></i>
+              </div>
+              <div class="chart-canvas-container">
+                <canvas id="chart-bmi-trend"></canvas>
+              </div>
+            </div>
+
+            <!-- Weekly Performance Radar Chart -->
+            <div class="glass-card chart-card radar-chart-card">
+              <div class="chart-header">
+                <div>
+                  <h3>Weekly Performance Overview</h3>
+                  <p class="chart-desc">Fitness balance across 5 primary lifestyle metrics</p>
+                </div>
+                <i data-lucide="award" class="text-amber"></i>
+              </div>
+              <div class="chart-canvas-container">
+                <canvas id="chart-weekly-radar"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= SUB-VIEW: REPORTS ================= -->
+        <div id="subview-reports" class="dashboard-subview">
+          <div class="section-container">
+            <div class="section-header-split no-print-section">
+              <div>
+                <h3>Monthly Fitness Report</h3>
+                <p class="section-desc">Aggregated statistics summary derived from your daily logged variables.</p>
+              </div>
+              <button class="btn btn-primary" id="btn-download-pdf">
+                <i data-lucide="download"></i> Download PDF Report
+              </button>
+            </div>
+
+            <!-- Printable Report Document Container -->
+            <div class="report-document glass-card" id="printable-report">
+              <!-- Report Document Header -->
+              <div class="report-doc-header">
+                <div class="report-brand">
+                  <div class="logo">
+                    <i data-lucide="activity" class="logo-icon text-cyan"></i>
+                    <span>FitTrack <span class="gradient-text">Pro</span></span>
+                  </div>
+                  <p class="text-sm">Health Analytics Division</p>
+                </div>
+                <div class="report-metadata text-right">
+                  <h3>FITNESS PERFORMANCE REPORT</h3>
+                  <p class="text-sm">Report Generated: <span id="report-date-str">June 21, 2026</span></p>
+                  <p class="text-sm">Client Name: <span id="report-client-name">John Doe</span></p>
+                </div>
+              </div>
+
+              <div class="divider mt-md mb-md"></div>
+
+              <!-- Top summary KPI Blocks -->
+              <div class="report-kpi-grid">
+                <div class="kpi-block glass-card">
+                  <span class="lbl">Avg Calories Burned</span>
+                  <h3 id="report-avg-burned">320 kcal</h3>
+                  <p class="desc">Mean energy output per active day</p>
+                </div>
+                <div class="kpi-block glass-card">
+                  <span class="lbl">Avg Workout Duration</span>
+                  <h3 id="report-avg-workout">45 mins</h3>
+                  <p class="desc">Mean time duration logged</p>
+                </div>
+                <div class="kpi-block glass-card">
+                  <span class="lbl">Net Weight Shift</span>
+                  <h3 id="report-weight-change">-1.5 kg</h3>
+                  <p class="desc">Total weight fluctuation</p>
+                </div>
+                <div class="kpi-block glass-card">
+                  <span class="lbl">Net BMI Shift</span>
+                  <h3 id="report-bmi-change">-0.4</h3>
+                  <p class="desc">Fluctuation of index rating</p>
+                </div>
+              </div>
+
+              <!-- Dynamic Progress Rating Circle and summary text -->
+              <div class="report-evaluation-section mt-lg">
+                <div class="evaluation-kpi">
+                  <div class="circle-progress-container lg">
+                    <svg viewBox="0 0 100 100" class="circle-svg">
+                      <circle cx="50" cy="50" r="40" class="circle-bg" />
+                      <circle cx="50" cy="50" r="40" class="circle-progress" id="report-progress-circle" style="stroke-dashoffset: 120;" />
+                    </svg>
+                    <div class="circle-text">
+                      <span class="pct" id="report-progress-pct">60%</span>
+                      <span class="lbl">Compliance</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="evaluation-notes">
+                  <h4>Clinical Health Evaluation Summaries</h4>
+                  <p id="report-evaluation-text">Based on client logs, your workout streak highlights active consistency. Nutrition profiles match standard targets. Maintain current progress variables to fully manifest your target fitness goals.</p>
+                  <div class="report-signatures mt-lg">
+                    <div class="signature-line">
+                      <div class="sig-wrapper">
+                        <span class="sig-name">System Engine Calculator</span>
+                        <div class="signature-mock">FitTrack Pro Verification Seal</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= SUB-VIEW: PROFILE ================= -->
+        <div id="subview-profile" class="dashboard-subview">
+          <div class="subview-two-column">
+            <!-- Profile Info Viewer -->
+            <div class="glass-card profile-details-card">
+              <div class="profile-main-header text-center">
+                <div class="avatar-large bg-indigo" id="profile-avatar-large">J</div>
+                <h2 id="profile-display-name">John Doe</h2>
+                <div class="badge-primary mt-xs" id="profile-display-goal">Muscle Building</div>
+              </div>
+              <div class="divider mt-md mb-md"></div>
+              <div class="profile-info-list">
+                <div class="info-row">
+                  <span class="lbl"><i data-lucide="user"></i> Gender:</span>
+                  <strong id="profile-display-gender">Male</strong>
+                </div>
+                <div class="info-row">
+                  <span class="lbl"><i data-lucide="calendar"></i> Age:</span>
+                  <strong id="profile-display-age">24 Years</strong>
+                </div>
+                <div class="info-row">
+                  <span class="lbl"><i data-lucide="ruler"></i> Height:</span>
+                  <strong id="profile-display-height">175 cm</strong>
+                </div>
+                <div class="info-row">
+                  <span class="lbl"><i data-lucide="weight"></i> Weight:</span>
+                  <strong id="profile-display-weight">74.5 kg</strong>
+                </div>
+                <div class="info-row">
+                  <span class="lbl"><i data-lucide="activity"></i> Computed BMI:</span>
+                  <strong id="profile-display-bmi">24.3 (Normal)</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- Profile Edit Form -->
+            <div class="glass-card profile-edit-card">
+              <h3>Edit Profile Details</h3>
+              <p class="section-desc">Update parameters below to recompute default caloric rates.</p>
+              <form id="profile-edit-form" class="mt-md">
+                <div class="form-group">
+                  <label for="edit-name">Full Name</label>
+                  <div class="input-container">
+                    <i data-lucide="user" class="input-icon"></i>
+                    <input type="text" id="edit-name" required class="input-field">
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="edit-age">Age (years)</label>
+                    <div class="input-container">
+                      <i data-lucide="calendar" class="input-icon"></i>
+                      <input type="number" id="edit-age" required min="12" max="100" class="input-field">
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label for="edit-gender">Gender</label>
+                    <div class="input-container">
+                      <i data-lucide="users" class="input-icon"></i>
+                      <select id="edit-gender" required class="input-field select-field">
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="edit-height">Height (cm)</label>
+                    <div class="input-container">
+                      <i data-lucide="ruler" class="input-icon"></i>
+                      <input type="number" id="edit-height" required min="100" max="250" class="input-field">
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label for="edit-weight">Weight (kg)</label>
+                    <div class="input-container">
+                      <i data-lucide="weight" class="input-icon"></i>
+                      <input type="number" id="edit-weight" required min="30" max="300" class="input-field">
+                    </div>
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-lg w-full mt-sm" id="btn-save-profile">Save Changes</button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= SUB-VIEW: SETTINGS ================= -->
+        <div id="subview-settings" class="dashboard-subview">
+          <div class="glass-card settings-wrapper">
+            <h3>Account Settings Panel</h3>
+            <p class="section-desc">Manage system triggers, styling behaviors, and security configurations.</p>
+            <div class="divider mt-md mb-md"></div>
+
+            <!-- Dark Mode Switch -->
+            <div class="settings-option-item">
+              <div class="option-details">
+                <h4>Ultra Dark Contrast (OLED)</h4>
+                <p>Toggle between our deep blue-gray theme and an ultra dark black background configuration.</p>
+              </div>
+              <label class="switch-container">
+                <input type="checkbox" id="settings-darkmode-toggle">
+                <span class="switch-slider"></span>
+              </label>
+            </div>
+
+            <!-- In-App Notifications -->
+            <div class="settings-option-item">
+              <div class="option-details">
+                <h4>System Status Notifications</h4>
+                <p>Simulate pop-up system banner messages when adding tracking entries or unlocking achievements.</p>
+              </div>
+              <label class="switch-container">
+                <input type="checkbox" id="settings-notifications-toggle" checked>
+                <span class="switch-slider"></span>
+              </label>
+            </div>
+
+            <div class="divider mt-md mb-md"></div>
+
+            <!-- Change Password Widget -->
+            <div class="settings-sub-section">
+              <h4>Change Secure Password</h4>
+              <form id="settings-password-form" class="mt-sm">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="pwd-current">Current Password</label>
+                    <input type="password" id="pwd-current" class="input-field" placeholder="••••••••">
+                  </div>
+                  <div class="form-group">
+                    <label for="pwd-new">New Password</label>
+                    <input type="password" id="pwd-new" class="input-field" placeholder="••••••••">
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-outline btn-md mt-xs">Update Password</button>
+              </form>
+            </div>
+
+            <div class="divider mt-lg mb-lg"></div>
+
+            <!-- Danger Zone -->
+            <div class="danger-zone-card">
+              <div class="option-details">
+                <h4 class="text-rose"><i data-lucide="alert-triangle"></i> Danger Zone</h4>
+                <p>Deleting your account permanently clears all local storage registers relating to FitTrack Pro metrics. This action is irreversible.</p>
+              </div>
+              <button class="btn btn-danger" id="btn-delete-account">Delete All Local Data</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </section>
+
+  <!-- JS Logic Script -->
+  <script src="app.js"></script>
+</body>
+</html>
